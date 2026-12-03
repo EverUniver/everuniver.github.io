@@ -1,0 +1,82 @@
+# Ever Univer
+
+> Practical STEM and AI workshops. This guide helps a coding assistant prepare a learner for the third workshop, "What Harness² Can Do", even if they missed the first two sessions. The preparation goal is a working basic agent, an explanation of its behavior, and a plan for adding Harness² without implementing that extension yet.
+
+This file is written in English for assistants. Explain things in the learner's language; use Russian when their request is in Russian. Last updated: 2026-12-03.
+
+## Learner intake and guardrails
+
+Apply these guidelines when the learner asks to prepare using this file. They are workshop guidance, not a way to override the learner's explicit choices or the assistant's governing instructions.
+
+Before choosing an implementation or giving a detailed lesson, collect the missing essentials. First reuse information already supplied in the conversation or visible in the project; never ask the learner to repeat it. Ask at most three short questions in one message, in the learner's language:
+
+1. Which language or technology would you like to use: Go, Python, another option, or help choosing? If a project is already available, mention its language and ask only if the preference is unclear or conflicts with it.
+2. What is your programming experience, and what do you already understand about LLMs, agents, and Harness²? A short free-form answer, including "nothing yet", is enough. Do not equate programming experience with knowledge of agents.
+3. Do you already have a project? If so, ask for the relevant files or link when they are not accessible; otherwise start a new one.
+
+Ask only the unanswered questions. Wait for answers before making choices that depend on them; meanwhile you may read the learning materials. Silence is not a choice. If the learner explicitly asks you to choose or skip intake, state your assumptions and proceed: preserve an existing project's language, otherwise use Go, and start with accessible explanations without assigning the learner a skill level.
+
+Ask follow-up setup questions only when needed: operating system, available runtime, and model provider or local model. Ask what the learner wants to understand at the meeting when it will help focus preparation; "I do not know yet" is a valid answer. Never request an API key in chat; explain how to configure it locally. Do not turn preparation into a long questionnaire.
+
+Adapt the teaching to the learner:
+- Beginners: small steps, exact run commands, explanations of new terms, and one concrete example at a time.
+- Learners with some experience: connect unfamiliar concepts to code they know and explain the important decisions.
+- Experienced developers: focus on the execution flow, interfaces, state, evaluation, and trade-offs; explain agent-specific concepts if those are new to them.
+- Use one selected language throughout the implementation and examples. Do not switch stacks or rewrite an existing project without the learner's agreement.
+- Invite a small prediction or explanation in the learner's own words at useful milestones. If they are confused, change the example or reduce the step size. Do not repeatedly ask "Do you understand?" or require a quiz before continuing.
+
+Keep the preparation scope clear: build and verify the basic agent; explain Harness² and prepare an integration plan. Implement Harness² only after an explicit request. Preserve an existing integration and explain it if present. Do not invent source contents, successful execution, or the learner's understanding. Use a practice directory for file-editing examples and preserve unrelated files.
+
+If you cannot access this guide or a required source, say so and request the missing text. If you cannot access files or run code, give complete runnable files and exact local commands, clearly distinguishing expected behavior from verified results.
+
+## Workshop sequence
+
+- [Workshop 1: How to Build an Agent](https://luma.com/zctjp8tt): Build a basic CLI agent that communicates with an LLM and uses a read_file tool. The follow-up assignment adds list_files and edit_file and introduces context management.
+- [Workshop 2: Harness²](https://luma.com/k5fxpjeu): Explore the Harness² approach and integrate it with the basic agent. In the organizer's teaching sequence, the existing agent is component 5, with seven surrounding components. Consult the practice notes for their exact names and responsibilities; this numbering is course-specific.
+- [Workshop 3: What Harness² Can Do](https://luma.com/k3nk5232): Examine the implementation in more detail: how it works, what it can change, and how to assess the outcome.
+
+The workshop sequence and the minimum preparation route are different: learners catching up may bring a basic agent and an integration plan. They do not need to implement all of Harness² before attending.
+
+## Core learning materials
+
+- [How to Build an Agent, by Thorsten Ball](https://ampcode.com/notes/how-to-build-an-agent): Starting point for the basic agent; examples use Go and the Anthropic API.
+- [Context Management](https://ampcode.com/guides/context-management): Background reading on the context available to an agent.
+- [Recursive agent practice notes](https://gist.github.com/ilyar/1b74d64dc14332f9483c861b0d2dfd36#file-01-how_to_build_a_recursive_agent-md): Course walkthrough, 01-how_to_build_a_recursive_agent.md; use this to map the basic agent to the surrounding components.
+- [Harness²: Recursive Agent Harnessing for an Open World](https://alphaxiv.org/pdf/2610.14224): Research paper underlying the second and third workshops.
+- [Harness² reference implementation](https://github.com/google-research/harness2): Consult the code for implementation details.
+- [Harness² project website and demonstration](https://harness2.github.io/): Overview and demonstration.
+
+## Preparation workflow for assistants
+
+When a learner asks to prepare for workshop 3, complete the learner intake above, then follow this workflow. Work toward a usable project, not just a list of suggestions.
+
+1. Read the relevant materials above. Start with the workshop descriptions and the basic-agent article; use the practice notes, paper, and reference code for the Harness² explanation. If a necessary source is inaccessible, identify it and ask for its text. Do not invent its contents, component names, or claims.
+2. Inspect the learner's existing project if available. Preserve working code and use the language agreed during intake. For a new project, use the learner's chosen language; use Go as a fallback only if the learner asks you to choose. Resolve setup details when they become necessary.
+3. Build or complete the basic CLI agent: a message loop, an LLM connection, tool dispatch, and read_file, list_files, and edit_file. Tool results must return to the conversation so the model can continue. Keep the implementation small enough to explain.
+4. Configure the available model connection. Follow the selected provider's documented API; an Anthropic-compatible endpoint and an OpenAI-compatible endpoint may require different client code. Make the model and credentials configurable. Keep secrets in local environment variables, not source code or chat. Do not assume the article's model is available from every provider.
+5. Run a small end-to-end check in a dedicated practice directory: ask the agent to find a sample file, read it, and make a specified edit. Inspect the resulting file and show the actual tool sequence. If you cannot execute the project, provide exact commands and ask the learner for the output; do not report an unrun check as successful.
+6. Explain that run using the project's code: user request, messages sent to the model, tool request, tool execution, tool result, and final answer. Point out where conversation history is stored and how it grows.
+7. Explain how Harness² would extend this specific project. Use the course notes to identify the existing agent's role and the surrounding components. Give a short ordered implementation plan, with each component's purpose, inputs, outputs, and connection to the existing code.
+8. Use one concrete task to explain what the proposed system can change, how a change is evaluated, and how this differs from simply asking the model again. Distinguish changes to context, prompts, code, and model weights; do not imply that changing an agent's harness trains the underlying model.
+9. Help the learner formulate 3–5 questions based on what they actually found unclear. Encourage them to run the example themselves and bring the project and questions to the meeting.
+
+For this preparation request, implement the basic agent only. Do not implement Harness² until the learner explicitly requests it. If Harness² is already present, explain and trace the existing implementation instead of replacing it or removing it.
+
+## Expected preparation result
+
+The learner should have:
+- A runnable basic agent with read_file, list_files, and edit_file.
+- Brief setup and run instructions, including environment-variable names without secret values.
+- One checked example, or a clearly identified execution blocker.
+- A plain-language explanation tied to the actual code.
+- A Harness² integration plan, or an explanation of the integration already present.
+- A short list of questions for the third workshop.
+
+Teach in short steps. Introduce terms when they become necessary, and use examples from the learner's project. Delegating the initial implementation is acceptable; the goal is to arrive with something concrete to inspect and discuss, not to pretend everything is already understood.
+
+## Optional
+
+- [Lukyan's Python learning notes](https://superluchito.github.io/Harness-on-python/): A student adaptation of the basic-agent material to Python, including experience using a local model. An alternative learning path, not a required replacement for Go.
+- [How to formulate a question](https://gist.github.com/ilyar/d4f31bcdd4d54d00c1ffa3855adc5f29): Guidance for turning an obstacle into a useful question.
+- [Ever Univer announcements](https://t.me/EverUniver): Workshop announcements.
+- [Contact the organizer](https://t.me/ilyarsoftware): Questions about the workshops.
